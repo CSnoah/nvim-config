@@ -35,6 +35,25 @@ vim.keymap.set("n", "<leader>r", function()
     })
 end)
 
+-- vim.keymap.set("n", "<leader>t", function()
+--     local file = vim.fn.expand("%:p")
+--
+--     vim.fn.jobstart({
+--         "tmux",
+--         "display-popup",
+--         "-w", "80%",
+--         "-h", "80%",
+--         "bash",
+--     }, {
+--         detach = true,
+--     })
+-- end)
+
+vim.keymap.set("n", "<leader>t", function()
+    vim.cmd("belowright 12split | terminal")
+    vim.cmd("startinsert")
+end)
+
 -- disable lowercase when u in visual mode
 vim.keymap.set("x", "u", "<Esc>")
 
