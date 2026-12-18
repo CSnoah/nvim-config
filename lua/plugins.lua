@@ -71,7 +71,7 @@ require("lazy").setup({
                 highlight = { enable = true, },
                 -- autotag depricated
                 -- autotag = { enable = true },
-                -- indent = { enable = true },
+                indent = { enable = true },
             })
         end
     },
@@ -267,6 +267,49 @@ require("lazy").setup({
 
           end
         },
+
+
+
+
+
+
+{
+    "kiyoon/telescope-insert-path.nvim",
+    dependencies = { telescope },
+    keys = {
+        {
+            "<leader>fp",
+            function()
+                local path_actions = require("telescope_insert_path")
+                local actions = require("telescope.actions")
+
+                require("telescope.builtin").find_files({
+                    cwd = vim.fn.getcwd(),
+                    prompt_title = "Insert Relative Path",
+
+                    attach_mappings = function(_, _)
+                        actions.select_default:replace(
+                            path_actions.insert_reltobufpath_i_insert
+                        )
+                        return true
+                    end,
+                })
+            end,
+            desc = "Insert relative file path",
+        },
+    },
+},
+
+
+
+
+
+
+
+
+
+
+
 
     -- harpoon
     ----------------------------------------------------------------------------------------------------------
