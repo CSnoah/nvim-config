@@ -515,5 +515,19 @@ require("lazy").setup({
 },
 
 
+  -- copy contents from multiple files
+  {
+    "adia-dev/cpy_buffers.nvim",
+    dependencies = {
+      telescope,
+      plenary,
+      "nvim-tree/nvim-web-devicons", -- optional, for file icons
+    },
+    config = function()
+      require("cpy_buffers").setup({})
+    end,
+  },
+
+
 })
 
