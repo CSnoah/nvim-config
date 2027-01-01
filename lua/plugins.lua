@@ -176,7 +176,32 @@ require("lazy").setup({
           end)
 
           vim.keymap.set("n", "<leader>fg", builtin.live_grep)
-          vim.keymap.set("n", "<leader>fb", builtin.buffers)
+          -- vim.keymap.set("n", "<leader>fb", builtin.buffers)
+
+      vim.keymap.set("n", "<leader>fb", function()
+        builtin.buffers({
+          attach_mappings = function(prompt_bufnr, map)
+            local actions = require("telescope.actions")
+            local action_state = require("telescope.actions.state")
+
+            map("i", "<C-x>", function()
+              local selection = action_state.get_selected_entry()
+
+              if selection and selection.bufnr then
+                vim.api.nvim_buf_delete(selection.bufnr, { force = true })
+
+                -- Refresh Telescope's buffer list
+                actions.close(prompt_bufnr)
+                vim.schedule(function()
+                  builtin.buffers()
+                end)
+              end
+            end)
+
+            return true
+          end,
+        })
+      end)
 
           -- vim.keymap.set("n", "<leader>fd", function()
           --   builtin.find_files({
