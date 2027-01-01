@@ -554,5 +554,22 @@ require("lazy").setup({
   },
 
 
+    -- DiffBandit 1/1/27
+    ----------------------------------------------------------------------------------------------------------
+    {
+        "CoreyKaylor/diffbandit.nvim",
+        build = ":DiffBandit native install",
+        cmd = { "DiffBandit", "DiffBanditLaunch" },
+        opts = {},
+        keys = {
+            {
+                "<leader>d",
+                "<cmd>DiffBandit git<CR>",
+                desc = "DiffBandit Git Changes",
+            },
+        },
+    },
+
+
 })
 
